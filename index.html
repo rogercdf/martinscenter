@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente de Saúde - Farma Center Martins</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #27ae60;
+            --primary-dark: #219653;
+            --primary-light: #6fcf97;
+            --secondary: #2d9cdb;
+            --danger: #eb5757;
+            --warning: #f2c94c;
+            --light: #f9f9f9;
+            --dark: #333333;
+            --text: #2c3e50;
+            --green-gradient: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+            --light-green: #e8f5e9;
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+        
+        /* Letreiro de informações */
+        .info-ticker {
+            background: var(--primary);
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+            position: relative;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        
+        .ticker-content {
+            display: flex;
+            animation: ticker 25s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .ticker-item {
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        .municipal-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .municipal-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--green-gradient);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: var(--green-gradient);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            border: 2px solid var(--primary-light);
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+            position: relative;
+            overflow: hidden;
+            font-size: 0.8rem;
+        }
+        
+        .logo-placeholder::after {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(45deg);
+            top: -10px;
+            left: -25%;
+        }
+        
+        /* ESTILOS PARA A LOGO REAL */
+        .logo-real {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: contain;
+            border: 2px solid var(--primary);
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+            background: white;
+            padding: 5px;
+        }
+        
+        .logo-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: contain;
+            border: 2px solid var(--primary);
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+        
+        .header-content {
+            text-align: center;
+            width: 100%;
+        }
+        
+        .municipal-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            font-weight: 900;
+            font-family: var(--font-title);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .municipal-subtitle {
+            color: var(--dark);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: var(--font-title);
+            font-weight: 800;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .user-info {
+            background: var(--light-green);
+            padding: 12px;
+            border-radius: 10px;
+            margin: 12px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-left: 4px solid var(--primary);
+            font-weight: 500;
+        }
+        
+        .user-info-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .user-info span {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+        
+        .delivery-section {
+            margin: 20px 0;
+        }
+        
+        .delivery-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 20px;
+            background: var(--green-gradient);
+            color: white;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: var(--font-title);
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+        
+        .delivery-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .delivery-btn:hover::before {
+            left: 100%;
+        }
+        
+        .delivery-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 6px rgba(39, 174, 96, 0.4);
+        }
+        
+        .sections-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 1000px;
+                padding: 20px;
+            }
+            
+            .municipal-header {
+                flex-direction: row;
+                text-align: left;
+                padding: 20px;
+            }
+            
+            .logo-container {
+                margin-bottom: 0;
+                margin-right: 20px;
+            }
+            
+            .header-content {
+                text-align: left;
+            }
+            
+            .municipal-title {
+                font-size: 1.8rem;
+            }
+            
+            .municipal-subtitle {
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .user-info {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .sections-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+        }
+        
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:active {
+            transform: translateY(2px);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .reminder-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding-right: 5px;
+        }
+        
+        /* Custom scrollbar for mobile */
+        .reminder-list::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .reminder-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .reminder-list::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        
+        .reminder-item {
+            background: var(--light-green);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .reminder-item:active {
+            transform: translateX(3px);
+        }
+        
+        .reminder-item.urgent {
+            border-left-color: var(--danger);
+            background: #ffeaea;
+        }
+        
+        .reminder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .reminder-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+            font-family: var(--font-title);
+        }
+        
+        .reminder-time {
+            font-weight: 700;
+            color: var(--primary);
+            background: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .urgent .reminder-time {
+            color: var(--danger);
+        }
+        
+        .reminder-details {
+            margin-bottom: 12px;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+        
+        .reminder-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            font-family: var(--font-body);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-info {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .add-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+        }
+        
+        .add-btn:active {
+            background: var(--primary-dark);
+            transform: translateY(2px);
+        }
+        
+        .form-container {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.2);
+            outline: none;
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        
+        .save-btn, .cancel-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            flex: 1;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+        }
+        
+        .save-btn:active, .cancel-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .save-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .cancel-btn {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        /* NOTIFICAÇÃO REPOSICIONADA - Agora fica abaixo do letreiro */
+        .notification {
+            position: fixed;
+            top: 50px; /* Abaixo do letreiro */
+            right: 15px;
+            left: 15px;
+            padding: 12px 15px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .notification.reminder {
+            background: var(--warning);
+        }
+        
+        .notification.emergency {
+            background: var(--danger);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .time-edit {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .time-edit input {
+            width: 100%;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px;
+            color: #7f8c8d;
+        }
+        
+        .empty-state i {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            color: #bdc3c7;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary);
+            font-weight: 500;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        
+        .appointment-reminder {
+            background: #fff3cd;
+            border-left: 5px solid var(--warning);
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+        
+        .today-indicator {
+            background: var(--primary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.65rem;
+            margin-left: 5px;
+            font-weight: 700;
+        }
+        
+        .pharmacy-icon {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        
+        /* Configurações de Notificação Compactas */
+        .notification-settings {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin: 12px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .notification-settings h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .settings-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .setting-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .alarm-test {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .alarm-test .btn {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+        }
+        
+        /* Bottom navigation for mobile */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 90;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+        }
+        
+        /* Adjust content padding for bottom nav */
+        .main-content {
+            padding-bottom: 70px;
+        }
+        
+        /* Swipe actions for reminders */
+        .reminder-item {
+            touch-action: pan-y;
+        }
+        
+        @media (min-width: 768px) {
+            .bottom-nav {
+                display: none;
+            }
+            
+            .main-content {
+                padding-bottom: 0;
+            }
+            
+            .notification-settings {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 300px;
+                z-index: 80;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+
+            /* NOTIFICAÇÃO PARA DESKTOP - Centralizada e maior */
+            .notification {
+                top: 70px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: auto;
+                max-width: 500px;
+                min-width: 300px;
+            }
+        }
+        
+        /* Status de conexão */
+        .connection-status {
+            position: fixed;
+            top: 60px; /* Abaixo da notificação */
+            right: 10px;
+            background: var(--warning);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .connection-status.online {
+            background: var(--primary);
+        }
+        
+        .connection-status.offline {
+            background: var(--danger);
+        }
+        
+        /* ALARME STATUS REPOSICIONADO - Agora fica abaixo do letreiro */
+        .alarm-status {
+            position: fixed;
+            top: 50px; /* Abaixo do letreiro */
+            left: 0;
+            right: 0;
+            background: var(--danger);
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            font-weight: bold;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .alarm-status.active {
+            display: block;
+            animation: status-pulse 2s infinite;
+        }
+        
+        @keyframes status-pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .reminder-item.active-alarm {
+            box-shadow: 0 0 0 2px var(--danger);
+            animation: alarm-pulse 1s infinite;
+        }
+        
+        @keyframes alarm-pulse {
+            0% { background-color: var(--light-green); }
+            50% { background-color: #ffeaea; }
+            100% { background-color: var(--light-green); }
+        }
+        
+        .alarm-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .alarm-snooze {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .alarm-dismiss {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .repeat-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .repeat-option {
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .repeat-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .offline-indicator {
+            background: #f39c12;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .debug-info {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        /* Estilos para os botões do alarme status */
+        .alarm-status .btn {
+            margin: 0 5px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Instruções para logo */
+        .logo-instructions {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        .logo-instructions h4 {
+            color: #1976d2;
+            margin-bottom: 8px;
+        }
+
+        .logo-instructions code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .logo-upload-btn {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 0.8rem;
+            z-index: 10;
+        }
+
+        .logo-upload-btn:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Letreiro de informações -->
+    <div class="info-ticker">
+        <div class="ticker-content">
+            <div class="ticker-item">
+                <i class="fas fa-motorcycle"></i>
+                <span>Disk Entregas: (84) 8150-2734</span>
+            </div>
+            <div class="ticker-item">
+                <i class="fas fa-clock"></i>
+                <span>Horário de Funcionamento: Seg-Sex 9h-18h, Sáb e Dom 9h-12h</span>
+            </div>
+            <div class="ticker-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>R. Antõnio José da Rocha 550- Centro, Major Sales/RN</span>
+            </div>
+            <div class="ticker-item">
+                <i class="fas fa-pills"></i>
+                <span>Medicamentos com até 20% de desconto</span>
+            </div>
+            <div class="ticker-item">
+                <i class="fas fa-heartbeat"></i>
+                <span>Cuidando da sua saúde com carinho e qualidade! </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Elemento de status do alarme - AGORA ABAIXO DO LETREIRO -->
+    <div id="alarm-status" class="alarm-status">
+        <i class="fas fa-bell"></i> LEMBRETE ATIVO - 
+        <span id="alarm-message"></span>
+        <div class="alarm-controls">
+            <button id="snooze-alarm" class="btn alarm-snooze">
+                <i class="fas fa-clock"></i> Lembrete(5min)
+            </button>
+            <button id="dismiss-alarm" class="btn alarm-dismiss">
+                <i class="fas fa-check"></i> Confirmar
+            </button>
+        </div>
+    </div>
+    
+    <!-- Status de conexão -->
+    <div id="connection-status" class="connection-status"></div>
+    
+    <!-- Notificação - AGORA ABAIXO DO LETREIRO -->
+    <div class="notification" id="notification"></div>
+    
+    <!-- Áudio para alarmes -->
+    <audio id="alarm-sound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="container">
+        <div class="main-content">
+            <!-- Cabeçalho da Farmácia -->
+            <div class="municipal-header">
+                <div class="logo-container">
+                    <!-- LOGO REAL - Substitua pela sua logo -->
+                    <img id="fa.jpg" src="fa.jpg" 
+                    
+                
+                    <!-- Botão para alterar logo -->
+                    <button class="logo-upload-btn" onclick="changeLogo()" title="Alterar Logo">
+                       
+                    </button>
+                </div>
+                
+                <div class="header-content">
+                    <div class="municipal-title">FARMA CENTER MARTINS</div>
+                    <div class="municipal-subtitle">Sua saúde em primeiro lugar.</div>
+                    <h1><i class="fas fa-heartbeat pharmacy-icon"></i> Assistente de Saúde</h1>
+                </div>
+            </div>
+
+            <!-- Informações do Usuário -->
+            <div class="user-info">
+                <div class="user-info-content">
+                    <div>
+                        <span id="user-name">Marta Sandra da S</span>, bem-vindo ao Assistente de Saúde!
+                    </div>
+                    <button class="btn btn-primary" onclick="editUserProfile()">
+                        <i class="fas fa-user-edit"></i> Perfil
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Botão Disk Entregas -->
+            <div class="delivery-section">
+                <a href="https://wa.me/558481502734" target="_blank" class="delivery-btn">
+                    <i class="fas fa-motorcycle"></i> Disk Entregas - Clique Aqui!
+                </a>
+            </div>
+
+            <!-- Debug Info (remover em produção) -->
+            <div class="debug-info" id="debug-info" style="display: none;">
+                <strong>Debug Info:</strong>
+                <div id="debug-content"></div>
+            </div>
+            
+            <!-- Seções de Lembretes -->
+            <div class="sections-container">
+                <section class="section">
+                    <h2><i class="fas fa-pills"></i> Medicamentos</h2>
+                    <div class="reminder-list" id="medication-reminders">
+                        <!-- Os lembretes serão inseridos aqui via JavaScript -->
+                    </div>
+                    <button class="add-btn" onclick="toggleForm('medication')">
+                        <i class="fas fa-plus"></i> Adicionar Medicamento
+                    </button>
+                    
+                    <div id="medication-form" class="form-container">
+                        <h3>Novo Lembrete de Medicamento</h3>
+                        <div class="form-group">
+                            <label for="med-name">Nome do Medicamento:</label>
+                            <input type="text" id="med-name" placeholder="Ex: Captopril">
+                        </div>
+                        <div class="form-group">
+                            <label for="med-dosage">Dosagem:</label>
+                            <input type="text" id="med-dosage" placeholder="Ex: 1 comprimido">
+                        </div>
+                        <div class="form-group">
+                            <label for="med-time">Horário:</label>
+                            <input type="time" id="med-time">
+                        </div>
+                        <div class="form-group">
+                            <label for="med-frequency">Frequência:</label>
+                            <select id="med-frequency">
+                                <option value="daily">Todos os dias</option>
+                                <option value="weekly">Uma vez por semana</option>
+                                <option value="monthly">Uma vez por mês</option>
+                                <option value="custom">Personalizado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="med-notes">Observações:</label>
+                            <textarea id="med-notes" rows="3" placeholder="Ex: Tomar após as refeições"></textarea>
+                        </div>
+                        
+                        <div class="form-buttons">
+                            <button class="cancel-btn" onclick="toggleForm('medication')">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                            <button class="save-btn" onclick="saveMedication()">
+                                <i class="fas fa-save"></i> Salvar
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="section">
+                    <h2><i class="fas fa-user-md"></i> Consultas</h2>
+                    
+                    <!-- Lembretes de Consultas do Dia -->
+                    <div id="today-appointments" class="appointment-reminder" style="display: none;">
+                        <h3><i class="fas fa-bell"></i> Consultas de Hoje</h3>
+                        <div id="today-appointments-list"></div>
+                    </div>
+                    
+                    <div class="reminder-list" id="appointment-reminders">
+                        <!-- Os lembretes serão inseridos aqui via JavaScript -->
+                    </div>
+                    <button class="add-btn" onclick="toggleForm('appointment')">
+                        <i class="fas fa-plus"></i> Adicionar Consulta
+                    </button>
+                    
+                    <div id="appointment-form" class="form-container">
+                        <h3>Nova Consulta Médica</h3>
+                        <div class="form-group">
+                            <label for="app-doctor">Médico/Especialidade:</label>
+                            <input type="text" id="app-doctor" placeholder="Ex: Cardiologista">
+                        </div>
+                        <div class="form-group">
+                            <label for="app-date">Data:</label>
+                            <input type="date" id="app-date" min="2025-01-01">
+                        </div>
+                        <div class="form-group">
+                            <label for="app-time">Horário:</label>
+                            <input type="time" id="app-time">
+                        </div>
+                        <div class="form-group">
+                            <label for="app-location">Local:</label>
+                            <input type="text" id="app-location" placeholder="Ex: Hospital X, Sala 203">
+                        </div>
+                        <div class="form-group">
+                            <label for="app-notes">Observações:</label>
+                            <textarea id="app-notes" rows="3" placeholder="Ex: Levar exames recentes"></textarea>
+                        </div>
+                        
+                        <div class="form-buttons">
+                            <button class="cancel-btn" onclick="toggleForm('appointment')">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                            <button class="save-btn" onclick="saveAppointment()">
+                                <i class="fas fa-save"></i> Salvar
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Configurações de Notificação Compactas -->
+            <div class="notification-settings">
+                <h3><i class="fas fa-bell"></i> Notificações</h3>
+                <div class="settings-options">
+                    <div class="setting-option">
+                        <input type="checkbox" id="browser-notifications" checked>
+                        <label for="browser-notifications">Notificações do Navegador</label>
+                    </div>
+                    <div class="setting-option">
+                        <input type="checkbox" id="sound-alerts" checked>
+                        <label for="sound-alerts">Alertas Sonoros</label>
+                    </div>
+                    <div class="setting-option">
+                        <input type="checkbox" id="voice-alerts" checked>
+                        <label for="voice-alerts">Alertas de Voz</label>
+                    </div>
+                </div>
+                <div class="alarm-test">
+                    <button class="btn btn-warning" onclick="testAlarm()">
+                        <i class="fas fa-volume-up"></i> Testar
+                    </button>
+                    <button class="btn btn-info" onclick="requestNotificationPermission()">
+                        <i class="fas fa-bell"></i> Ativar
+                    </button>
+                    <button class="btn btn-danger" onclick="toggleDebug()">
+                        <i class="fas fa-bug"></i> Debug
+                    </button>
+                </div>
+            </div>
+            
+            <footer>
+                <p>Farma Center Martins - Cuidando da sua saúde com carinho</p>
+                <p>Desenvolvido Por Rplay Midia 2024</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation for Mobile -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="#" class="nav-item" onclick="toggleForm('medication')">
+            <i class="fas fa-pills"></i>
+            <span>Remédios</span>
+        </a>
+        <a href="#" class="nav-item" onclick="toggleForm('appointment')">
+            <i class="fas fa-user-md"></i>
+            <span>Consultas</span>
+        </a>
+        <a href="https://wa.me/message/TES23SOUVKL5B1" target="_blank" class="nav-item">
+            <i class="fas fa-motorcycle"></i>
+            <span>Entregas</span>
+        </a>
+    </div>
+
+    <script>
+        // Dados do usuário
+        let user = {
+            name: "Marta Sandra",
+            phone: "",
+            emergencyContact: ""
+        };
+        
+        // Dados de exemplo com horários próximos para teste
+        let medications = [];
+        let appointments = [
+            { 
+                id: 1, 
+                doctor: "Cardiologista", 
+                date: "2025-11-08",  // 08/11/2025 - CORRETO
+                time: "14:30", 
+                location: "Hospital Central, Sala 203", 
+                notes: "Levar exames de sangue",
+                notified: {
+                    oneDayBefore: false,
+                    twelveHoursBefore: false,
+                    twoHoursBefore: false,
+                    onTime: false
+                }
+            }
+        ];
+
+        // Variáveis para controle de edição
+        let editingMedicationId = null;
+        let editingAppointmentId = null;
+        
+        // Configurações de notificação
+        let notificationSettings = {
+            browserNotifications: true,
+            soundAlerts: true,
+            voiceAlerts: true
+        };
+        
+        // Variáveis para controle de alarmes
+        let activeAlarms = [];
+        let alarmInterval;
+        let snoozeTimeouts = [];
+        let lastCheckedMinute = -1;
+
+        // CORREÇÃO DA FUNÇÃO formatDate - Agora funciona corretamente
+        function formatDate(dateString) {
+            // Divide a string da data em partes
+            const [year, month, day] = dateString.split('-');
+            
+            // Retorna no formato brasileiro DD/MM/YYYY
+            return `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year}`;
+        }
+
+        // CORREÇÃO DA FUNÇÃO formatDateForSpeech - Agora funciona corretamente
+        function formatDateForSpeech(dateString) {
+            const [year, month, day] = dateString.split('-');
+            
+            const months = [
+                'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+                'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+            ];
+            
+            const dayNumber = parseInt(day, 10);
+            const monthName = months[parseInt(month, 10) - 1];
+            
+            return `${dayNumber} de ${monthName} de ${year}`;
+        }
+
+        // Função para alterar a logo
+        function changeLogo() {
+            const logoUrl = prompt("Cole a URL da sua logo (JPG, PNG ou GIF):", "https://exemplo.com/sua-logo.jpg");
+            if (logoUrl) {
+                const logoImg = document.getElementById('farma-logo');
+                logoImg.src = logoUrl;
+                
+                // Salvar no localStorage
+                localStorage.setItem('farmaCenterLogo', logoUrl);
+                showNotification("Logo atualizada com sucesso!");
+                
+                // Verificar se a logo carregou
+                checkLogoLoad();
+            }
+        }
+
+        // Carregar logo salva
+        function loadSavedLogo() {
+            const savedLogo = localStorage.getItem('farmaCenterLogo');
+            if (savedLogo) {
+                const logoImg = document.getElementById('farma-logo');
+                logoImg.src = savedLogo;
+            }
+        }
+
+        // Verificar se a logo carregou
+        function checkLogoLoad() {
+            const logoImg = document.getElementById('farma-logo');
+            const placeholder = document.getElementById('logo-placeholder');
+            
+            logoImg.onerror = function() {
+                // Se a logo não carregar, mostrar placeholder
+                this.style.display = 'none';
+                placeholder.style.display = 'flex';
+            };
+            
+            logoImg.onload = function() {
+                // Se a logo carregar, esconder placeholder
+                placeholder.style.display = 'none';
+                this.style.display = 'block';
+            };
+            
+            // Verificar se a logo já está carregada
+            if (logoImg.complete && logoImg.naturalWidth !== 0) {
+                placeholder.style.display = 'none';
+                logoImg.style.display = 'block';
+            } else if (!logoImg.src || logoImg.src === window.location.href) {
+                // Se não há logo definida, mostrar placeholder
+                logoImg.style.display = 'none';
+                placeholder.style.display = 'flex';
+            }
+        }
+
+        // Debug function
+        function toggleDebug() {
+            const debugInfo = document.getElementById('debug-info');
+            debugInfo.style.display = debugInfo.style.display === 'none' ? 'block' : 'none';
+            updateDebugInfo();
+        }
+
+        function updateDebugInfo() {
+            const now = new Date();
+            const debugContent = document.getElementById('debug-content');
+            debugContent.innerHTML = `
+                <div>Hora atual: ${now.toLocaleTimeString()}</div>
+                <div>Medicamentos: ${medications.length}</div>
+                <div>Consultas: ${appointments.length}</div>
+                <div>Alarmes ativos: ${activeAlarms.length}</div>
+                <div>Última verificação: ${lastCheckedMinute}</div>
+                <div>Próxima consulta: ${appointments.length > 0 ? formatDate(appointments[0].date) : 'Nenhuma'}</div>
+                <div>Data raw: ${appointments.length > 0 ? appointments[0].date : 'Nenhuma'}</div>
+            `;
+        }
+        
+        // Carregar dados ao iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("Iniciando Assistente de Saúde...");
+            
+            // Configurar data mínima para 2025
+            document.getElementById('app-date').min = '2025-01-01';
+            
+            // Carregar dados salvos primeiro
+            loadFromLocalStorage();
+            loadUserData();
+            loadNotificationSettings();
+            loadActiveAlarms();
+            loadSavedLogo();
+            checkLogoLoad();
+            
+            // Carregar interface
+            loadMedications();
+            loadAppointments();
+            showTodayAppointments();
+            
+            // Solicitar permissão para notificações
+            requestNotificationPermission();
+            
+            // Verificar lembretes imediatamente
+            checkReminders();
+            
+            // Verificar lembretes a cada 30 segundos
+            setInterval(checkReminders, 30000);
+            
+            // Verificar consultas do dia a cada hora
+            setInterval(showTodayAppointments, 3600000);
+            
+            // Verificar alarmes ativos a cada 10 segundos
+            setInterval(checkActiveAlarms, 10000);
+            
+            // Configurar botões de controle de alarme
+            document.getElementById('snooze-alarm').addEventListener('click', function() {
+                snoozeActiveAlarm();
+            });
+            
+            document.getElementById('dismiss-alarm').addEventListener('click', function() {
+                dismissActiveAlarm();
+            });
+
+            // Adicionar medicamento de teste se não houver nenhum
+            if (medications.length === 0) {
+                const testTime = getCurrentTimePlusMinutes(1); // 1 minuto no futuro para teste
+                medications.push({
+                    id: 1,
+                    name: "Paracetamol",
+                    dosage: "1 comprimido",
+                    time: testTime,
+                    frequency: "daily",
+                    notes: "Tomar com água"
+                });
+                saveToLocalStorage();
+                loadMedications();
+                showNotification(`Medicamento de teste adicionado para ${testTime}`, "reminder");
+            }
+
+            console.log("Assistente de Saúde carregado com sucesso!");
+        });
+        
+        // Carregar alarmes ativos
+        function loadActiveAlarms() {
+            const savedAlarms = localStorage.getItem('activeAlarms');
+            if (savedAlarms) {
+                try {
+                    activeAlarms = JSON.parse(savedAlarms);
+                    console.log("Alarmes ativos carregados:", activeAlarms.length);
+                    
+                    // Verificar se algum alarme ainda está ativo
+                    const now = new Date();
+                    activeAlarms = activeAlarms.filter(alarm => {
+                        const alarmTime = new Date(alarm.expires);
+                        return alarmTime > now;
+                    });
+                    
+                    saveActiveAlarms();
+                    
+                    if (activeAlarms.length > 0) {
+                        showAlarmStatus(activeAlarms[0].message);
+                    }
+                } catch (e) {
+                    console.error("Erro ao carregar alarmes:", e);
+                    activeAlarms = [];
+                }
+            }
+        }
+        
+        // Salvar alarmes ativos
+        function saveActiveAlarms() {
+            localStorage.setItem('activeAlarms', JSON.stringify(activeAlarms));
+        }
+        
+        // Verificar status da conexão
+        function checkConnectionStatus() {
+            updateConnectionStatus();
+            setInterval(updateConnectionStatus, 30000);
+        }
+        
+        // Atualizar indicador de status da conexão
+        function updateConnectionStatus() {
+            const statusElement = document.getElementById('connection-status');
+            
+            if (navigator.onLine) {
+                statusElement.textContent = 'Online';
+                statusElement.className = 'connection-status online';
+                statusElement.style.display = 'block';
+                
+                setTimeout(() => {
+                    statusElement.style.display = 'none';
+                }, 3000);
+            } else {
+                statusElement.textContent = 'Offline - Modo Local';
+                statusElement.className = 'connection-status offline';
+                statusElement.style.display = 'block';
+            }
+        }
+        
+        // Solicitar permissão para notificações
+        function requestNotificationPermission() {
+            if (!("Notification" in window)) {
+                console.log("Este navegador não suporta notificações.");
+                return;
+            }
+            
+            if (Notification.permission === "granted") {
+                console.log("Permissão para notificações já concedida.");
+                return;
+            }
+            
+            if (Notification.permission !== "denied") {
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        console.log("Permissão para notificações concedida.");
+                        showNotification("Notificações ativadas com sucesso!");
+                    }
+                });
+            }
+        }
+        
+        // Carregar configurações de notificação
+        function loadNotificationSettings() {
+            const savedSettings = localStorage.getItem('notificationSettings');
+            if (savedSettings) {
+                try {
+                    notificationSettings = JSON.parse(savedSettings);
+                    console.log("Configurações carregadas:", notificationSettings);
+                    } catch (e) {
+                    console.error("Erro ao carregar configurações:", e);
+                }
+            }
+            
+            document.getElementById('browser-notifications').checked = notificationSettings.browserNotifications;
+            document.getElementById('sound-alerts').checked = notificationSettings.soundAlerts;
+            document.getElementById('voice-alerts').checked = notificationSettings.voiceAlerts;
+            
+            // Adicionar event listeners para salvar configurações
+            document.getElementById('browser-notifications').addEventListener('change', function() {
+                notificationSettings.browserNotifications = this.checked;
+                saveNotificationSettings();
+            });
+            
+            document.getElementById('sound-alerts').addEventListener('change', function() {
+                notificationSettings.soundAlerts = this.checked;
+                saveNotificationSettings();
+            });
+            
+            document.getElementById('voice-alerts').addEventListener('change', function() {
+                notificationSettings.voiceAlerts = this.checked;
+                saveNotificationSettings();
+            });
+        }
+        
+        // Salvar configurações de notificação
+        function saveNotificationSettings() {
+            localStorage.setItem('notificationSettings', JSON.stringify(notificationSettings));
+        }
+        
+        // Testar alarme
+        function testAlarm() {
+            console.log("Testando alarme...");
+            playAlarmSound();
+            showNotification("Este é um teste de alarme!", "reminder");
+            
+            if (notificationSettings.browserNotifications && Notification.permission === "granted") {
+                new Notification("Farma Center Martins - Teste de Alarme", {
+                    body: "Este é um teste de notificação do sistema.",
+                    icon: "https://cdn-icons-png.flaticon.com/512/2917/2917995.png",
+                    tag: "test-alarm"
+                });
+            }
+
+            // Adicionar alarme de teste
+            const testMessage = "Teste de alarme do sistema";
+            triggerAlarm('test', 0, testMessage, {});
+        }
+        
+        // Mostrar consultas do dia
+        function showTodayAppointments() {
+            const today = getTodayDate();
+            const todayApps = appointments.filter(app => app.date === today);
+            const container = document.getElementById('today-appointments');
+            const list = document.getElementById('today-appointments-list');
+            
+            if (todayApps.length > 0) {
+                container.style.display = 'block';
+                list.innerHTML = '';
+                
+                todayApps.forEach(app => {
+                    const appElement = document.createElement('div');
+                    appElement.className = 'reminder-item';
+                    appElement.innerHTML = `
+                        <div class="reminder-header">
+                            <div class="reminder-title">${app.doctor}</div>
+                            <div class="reminder-time">${app.time}</div>
+                        </div>
+                        <div class="reminder-details">
+                            <div><strong>Local:</strong> ${app.location}</div>
+                            <div><strong>Observações:</strong> ${app.notes}</div>
+                        </div>
+                    `;
+                    list.appendChild(appElement);
+                });
+            } else {
+                container.style.display = 'none';
+            }
+        }
+        
+        // Carregar dados do usuário
+        function loadUserData() {
+            const savedUser = localStorage.getItem('healthAssistantUser');
+            if (savedUser) {
+                try {
+                    user = JSON.parse(savedUser);
+                    } catch (e) {
+                    console.error("Erro ao carregar usuário:", e);
+                }
+            }
+            document.getElementById('user-name').textContent = user.name;
+        }
+        
+        // Editar perfil do usuário
+        function editUserProfile() {
+            const name = prompt("Digite seu nome:", user.name);
+            if (name !== null) {
+                user.name = name;
+                const phone = prompt("Digite seu telefone:", user.phone);
+                if (phone !== null) user.phone = phone;
+                
+                const emergencyContact = prompt("Digite o contato de emergência:", user.emergencyContact);
+                if (emergencyContact !== null) user.emergencyContact = emergencyContact;
+                
+                localStorage.setItem('healthAssistantUser', JSON.stringify(user));
+                loadUserData();
+                showNotification("Perfil atualizado com sucesso!");
+            }
+        }
+        
+        // Carregar lembretes de medicamentos
+        function loadMedications() {
+            const container = document.getElementById('medication-reminders');
+            
+            if (medications.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-pills"></i>
+                        <p>Nenhum lembrete de medicamento cadastrado</p>
+                        <button class="btn btn-primary" onclick="addSampleMedication()" style="margin-top: 10px;">
+                            <i class="fas fa-plus"></i> Adicionar Exemplo
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            medications.forEach(med => {
+                const reminder = document.createElement('div');
+                reminder.className = 'reminder-item';
+                reminder.innerHTML = `
+                    <div class="reminder-header">
+                        <div class="reminder-title">${med.name}</div>
+                        <div class="reminder-time">${med.time}</div>
+                    </div>
+                    <div class="reminder-details">
+                        <div><strong>Dosagem:</strong> ${med.dosage}</div>
+                        <div><strong>Frequência:</strong> ${getFrequencyText(med.frequency)}</div>
+                        <div><strong>Observações:</strong> ${med.notes}</div>
+                    </div>
+                    <div class="time-edit">
+                        <label><strong>Alterar horário:</strong></label>
+                        <input type="time" id="time-edit-${med.id}" value="${med.time}">
+                        <button class="btn btn-warning" onclick="updateMedicationTime(${med.id})">
+                            <i class="fas fa-clock"></i> Atualizar Horário
+                        </button>
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="btn btn-info" onclick="playMedicationReminder(${med.id})">
+                            <i class="fas fa-volume-up"></i> Ouvir
+                        </button>
+                        <button class="btn btn-success" onclick="editMedication(${med.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteMedication(${med.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </div>
+                `;
+                container.appendChild(reminder);
+            });
+        }
+
+        // Adicionar medicamento de exemplo
+        function addSampleMedication() {
+            const sampleTime = getCurrentTimePlusMinutes(2);
+            const newMed = {
+                id: medications.length > 0 ? Math.max(...medications.map(m => m.id)) + 1 : 1,
+                name: "Paracetamol",
+                dosage: "1 comprimido",
+                time: sampleTime,
+                frequency: "daily",
+                notes: "Tomar com água"
+            };
+            
+            medications.push(newMed);
+            saveToLocalStorage();
+            loadMedications();
+            showNotification(`Medicamento exemplo adicionado para ${sampleTime}`, "success");
+        }
+        
+        // Carregar lembretes de consultas
+        function loadAppointments() {
+            const container = document.getElementById('appointment-reminders');
+            
+            if (appointments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-user-md"></i>
+                        <p>Nenhuma consulta médica agendada</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            const today = getTodayDate();
+            
+            appointments.forEach(app => {
+                const reminder = document.createElement('div');
+                reminder.className = 'reminder-item';
+                if (app.date === today) {
+                    reminder.classList.add('urgent');
+                }
+                
+                reminder.innerHTML = `
+                    <div class="reminder-header">
+                        <div class="reminder-title">${app.doctor} ${app.date === today ? '<span class="today-indicator">HOJE</span>' : ''}</div>
+                        <div class="reminder-time">${formatDate(app.date)} às ${app.time}</div>
+                    </div>
+                    <div class="reminder-details">
+                        <div><strong>Local:</strong> ${app.location}</div>
+                        <div><strong>Observações:</strong> ${app.notes}</div>
+                    </div>
+                    <div class="time-edit">
+                        <label><strong>Alterar data/horário:</strong></label>
+                        <input type="date" id="date-edit-${app.id}" value="${app.date}" min="2025-01-01">
+                        <input type="time" id="time-edit-app-${app.id}" value="${app.time}">
+                        <button class="btn btn-warning" onclick="updateAppointmentTime(${app.id})">
+                            <i class="fas fa-clock"></i> Atualizar
+                        </button>
+                    </div>
+                    <div class="reminder-actions">
+                        <button class="btn btn-info" onclick="playAppointmentReminder(${app.id})">
+                            <i class="fas fa-volume-up"></i> Ouvir
+                        </button>
+                        <button class="btn btn-success" onclick="editAppointment(${app.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteAppointment(${app.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </div>
+                `;
+                container.appendChild(reminder);
+            });
+            
+            showTodayAppointments();
+        }
+        
+        // Reproduzir lembrete de medicamento com voz personalizada
+        function playMedicationReminder(id) {
+            const medication = medications.find(m => m.id === id);
+            if (medication) {
+                const message = `Olá ${user.name}! A Farma Center Martins informa que é hora de tomar seu medicamento ${medication.name}. Dosagem: ${medication.dosage}. ${medication.notes}. Cuide da sua saúde!`;
+                speakReminder(message);
+                showNotification(`Lembrete de voz para ${medication.name}`, "reminder");
+            }
+        }
+        
+        // Reproduzir lembrete de consulta com voz personalizada
+        function playAppointmentReminder(id) {
+            const appointment = appointments.find(a => a.id === id);
+            if (appointment) {
+                const message = `Olá ${user.name}. A Farma Center Martins informa sua consulta marcada com ${appointment.doctor}, no dia ${formatDateForSpeech(appointment.date)} às ${appointment.time}. Local: ${appointment.location}. ${appointment.notes}. Não se atrase!`;
+                speakReminder(message);
+                showNotification(`Lembrete de consulta com ${appointment.doctor}`, "reminder");
+            }
+        }
+        
+        // Atualizar horário do medicamento
+        function updateMedicationTime(id) {
+            const newTime = document.getElementById(`time-edit-${id}`).value;
+            if (!newTime) {
+                showNotification("Por favor, selecione um horário válido!", "error");
+                return;
+            }
+            
+            const medication = medications.find(m => m.id === id);
+            if (medication) {
+                medication.time = newTime;
+                saveToLocalStorage();
+                loadMedications();
+                showNotification(`Horário do medicamento ${medication.name} atualizado para ${newTime}`);
+            }
+        }
+        
+        // Atualizar data/horário da consulta
+        function updateAppointmentTime(id) {
+            const newDate = document.getElementById(`date-edit-${id}`).value;
+            const newTime = document.getElementById(`time-edit-app-${id}`).value;
+            
+            if (!newDate || !newTime) {
+                showNotification("Por favor, preencha data e horário válidos!", "error");
+                return;
+            }
+            
+            const appointment = appointments.find(a => a.id === id);
+            if (appointment) {
+                appointment.date = newDate;
+                appointment.time = newTime;
+                // Resetar todas as notificações
+                appointment.notified = {
+                    oneDayBefore: false,
+                    twelveHoursBefore: false,
+                    twoHoursBefore: false,
+                    onTime: false
+                };
+                saveToLocalStorage();
+                loadAppointments();
+                showNotification(`Data/horário da consulta com ${appointment.doctor} atualizado`);
+            }
+        }
+        
+        // Alternar visibilidade dos formulários
+        function toggleForm(type) {
+            const form = document.getElementById(`${type}-form`);
+            const isVisible = form.style.display === 'block';
+            
+            // Esconder todos os formulários primeiro
+            document.querySelectorAll('.form-container').forEach(f => {
+                f.style.display = 'none';
+            });
+            
+            // Mostrar/ocultar o formulário específico
+            form.style.display = isVisible ? 'none' : 'block';
+            
+            // Scroll para o formulário em dispositivos móveis
+            if (!isVisible && window.innerWidth < 768) {
+                form.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Limpar dados de edição
+            if (!isVisible) {
+                if (type === 'medication') {
+                    editingMedicationId = null;
+                    document.getElementById('med-name').value = '';
+                    document.getElementById('med-dosage').value = '';
+                    document.getElementById('med-time').value = '';
+                    document.getElementById('med-frequency').value = 'daily';
+                    document.getElementById('med-notes').value = '';
+                } else {
+                    editingAppointmentId = null;
+                    document.getElementById('app-doctor').value = '';
+                    document.getElementById('app-date').value = '';
+                    document.getElementById('app-time').value = '';
+                    document.getElementById('app-location').value = '';
+                    document.getElementById('app-notes').value = '';
+                }
+            }
+        }
+        
+        // Salvar novo medicamento
+        function saveMedication() {
+            const name = document.getElementById('med-name').value;
+            const dosage = document.getElementById('med-dosage').value;
+            const time = document.getElementById('med-time').value;
+            const frequency = document.getElementById('med-frequency').value;
+            const notes = document.getElementById('med-notes').value;
+            
+            if (name && dosage && time) {
+                let newMed;
+                
+                if (editingMedicationId) {
+                    // Editar medicamento existente
+                    const index = medications.findIndex(m => m.id === editingMedicationId);
+                    if (index !== -1) {
+                        medications[index] = {
+                            ...medications[index],
+                            name,
+                            dosage,
+                            time,
+                            frequency,
+                            notes
+                        };
+                        showNotification("Medicamento atualizado com sucesso!");
+                    }
+                } else {
+                    // Adicionar novo medicamento
+                    newMed = {
+                        id: medications.length > 0 ? Math.max(...medications.map(m => m.id)) + 1 : 1,
+                        name,
+                        dosage,
+                        time,
+                        frequency,
+                        notes
+                    };
+                    
+                    medications.push(newMed);
+                    showNotification("Medicamento adicionado com sucesso!");
+                }
+                
+                saveToLocalStorage();
+                loadMedications();
+                toggleForm('medication');
+            } else {
+                showNotification('Por favor, preencha pelo menos o nome, dosagem e horário do medicamento.', "error");
+            }
+        }
+        
+        // Salvar nova consulta
+        function saveAppointment() {
+            const doctor = document.getElementById('app-doctor').value;
+            const date = document.getElementById('app-date').value;
+            const time = document.getElementById('app-time').value;
+            const location = document.getElementById('app-location').value;
+            const notes = document.getElementById('app-notes').value;
+            
+            if (doctor && date && time) {
+                // Verificar se a data é a partir de 2025
+                const appointmentDate = new Date(date);
+                if (appointmentDate.getFullYear() < 2025) {
+                    showNotification('Por favor, selecione uma data a partir de 2025.', "error");
+                    return;
+                }
+                
+                if (editingAppointmentId) {
+                    // Editar consulta existente
+                    const index = appointments.findIndex(a => a.id === editingAppointmentId);
+                    if (index !== -1) {
+                        appointments[index] = {
+                            ...appointments[index],
+                            doctor,
+                            date,
+                            time,
+                            location,
+                            notes,
+                            notified: {
+                                oneDayBefore: false,
+                                twelveHoursBefore: false,
+                                twoHoursBefore: false,
+                                onTime: false
+                            }
+                        };
+                        showNotification("Consulta atualizada com sucesso!");
+                    }
+                } else {
+                    // Adicionar nova consulta
+                    const newApp = {
+                        id: appointments.length > 0 ? Math.max(...appointments.map(a => a.id)) + 1 : 1,
+                        doctor,
+                        date,
+                        time,
+                        location,
+                        notes,
+                        notified: {
+                            oneDayBefore: false,
+                            twelveHoursBefore: false,
+                            twoHoursBefore: false,
+                            onTime: false
+                        }
+                    };
+                    
+                    appointments.push(newApp);
+                    showNotification("Consulta adicionada com sucesso!");
+                }
+                
+                saveToLocalStorage();
+                loadAppointments();
+                toggleForm('appointment');
+            } else {
+                showNotification('Por favor, preencha pelo menos o médico, data e horário da consulta.', "error");
+            }
+        }
+        
+        // Editar medicamento
+        function editMedication(id) {
+            const medication = medications.find(m => m.id === id);
+            if (medication) {
+                editingMedicationId = id;
+                document.getElementById('med-name').value = medication.name;
+                document.getElementById('med-dosage').value = medication.dosage;
+                document.getElementById('med-time').value = medication.time;
+                document.getElementById('med-frequency').value = medication.frequency;
+                document.getElementById('med-notes').value = medication.notes;
+                
+                toggleForm('medication');
+                
+                // Scroll para o formulário em dispositivos móveis
+                if (window.innerWidth < 768) {
+                    document.getElementById('medication-form').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+        
+        // Editar consulta
+        function editAppointment(id) {
+            const appointment = appointments.find(a => a.id === id);
+            if (appointment) {
+                editingAppointmentId = id;
+                document.getElementById('app-doctor').value = appointment.doctor;
+                document.getElementById('app-date').value = appointment.date;
+                document.getElementById('app-time').value = appointment.time;
+                document.getElementById('app-location').value = appointment.location;
+                document.getElementById('app-notes').value = appointment.notes;
+                
+                toggleForm('appointment');
+                
+                // Scroll para o formulário em dispositivos móveis
+                if (window.innerWidth < 768) {
+                    document.getElementById('appointment-form').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+        
+        // Excluir medicamento
+        function deleteMedication(id) {
+            if (confirm("Tem certeza que deseja excluir este medicamento?")) {
+                medications = medications.filter(m => m.id !== id);
+                saveToLocalStorage();
+                loadMedications();
+                showNotification("Medicamento excluído com sucesso!");
+            }
+        }
+        
+        // Excluir consulta
+        function deleteAppointment(id) {
+            if (confirm("Tem certeza que deseja excluir esta consulta?")) {
+                appointments = appointments.filter(a => a.id !== id);
+                saveToLocalStorage();
+                loadAppointments();
+                showNotification("Consulta excluída com sucesso!");
+            }
+        }
+        
+        // Verificar lembretes aprimorado
+        function checkReminders() {
+            const now = new Date();
+            const currentMinute = now.getMinutes();
+            
+            // Só verificar uma vez por minuto para evitar repetições
+            if (currentMinute === lastCheckedMinute) {
+                return;
+            }
+            
+            lastCheckedMinute = currentMinute;
+            const currentTime = getCurrentTime();
+            const currentDate = getTodayDate();
+            
+            console.log(`Verificando lembretes às ${currentTime}`);
+            
+            // Verificar medicamentos
+            medications.forEach(med => {
+                if (med.time === currentTime) {
+                    // Verificar se já existe um alarme ativo para este medicamento
+                    const existingAlarm = activeAlarms.find(alarm => 
+                        alarm.type === 'medication' && alarm.id === med.id);
+                    
+                    if (!existingAlarm) {
+                        const message = `Hora de tomar ${med.name} - ${med.dosage}`;
+                        console.log(`Disparando alarme para: ${message}`);
+                        triggerAlarm('medication', med.id, message, med);
+                    }
+                }
+            });
+            
+            // Verificar consultas
+            appointments.forEach(app => {
+                const appointmentDateTime = new Date(`${app.date}T${app.time}`);
+                const timeDiff = appointmentDateTime.getTime() - now.getTime();
+                const hoursDiff = timeDiff / (1000 * 60 * 60);
+                
+                // Notificar 1 dia antes (24 horas)
+                if (hoursDiff <= 24 && hoursDiff > 12 && !app.notified.oneDayBefore) {
+                    const message = `Consulta com ${app.doctor} em 1 dia - ${app.time}`;
+                    triggerAlarm('appointment', app.id, message, app);
+                    app.notified.oneDayBefore = true;
+                    saveToLocalStorage();
+                    loadAppointments();
+                }
+                
+                // Notificar 12 horas antes
+                if (hoursDiff <= 12 && hoursDiff > 2 && !app.notified.twelveHoursBefore) {
+                    const message = `Consulta com ${app.doctor} em 12 horas - ${app.time}`;
+                    triggerAlarm('appointment', app.id, message, app);
+                    app.notified.twelveHoursBefore = true;
+                    saveToLocalStorage();
+                    loadAppointments();
+                }
+                
+                // Notificar 2 horas antes
+                if (hoursDiff <= 2 && hoursDiff > 0 && !app.notified.twoHoursBefore) {
+                    const message = `Consulta com ${app.doctor} em 2 horas - ${app.time}`;
+                    triggerAlarm('appointment', app.id, message, app);
+                    app.notified.twoHoursBefore = true;
+                    saveToLocalStorage();
+                    loadAppointments();
+                }
+                
+                // Notificar no horário exato da consulta
+                if (app.date === currentDate && app.time === currentTime && !app.notified.onTime) {
+                    const message = `Hora da consulta com ${app.doctor} - ${app.location}`;
+                    triggerAlarm('appointment', app.id, message, app);
+                    app.notified.onTime = true;
+                    saveToLocalStorage();
+                    loadAppointments();
+                }
+            });
+
+            updateDebugInfo();
+        }
+        
+        // Disparar alarme
+        function triggerAlarm(type, id, message, data) {
+            console.log(`Disparando alarme: ${message}`);
+            
+            // Adicionar à lista de alarmes ativos (expira em 1 hora)
+            const expires = new Date();
+            expires.setHours(expires.getHours() + 1);
+            
+            const alarm = {
+                type,
+                id,
+                message,
+                data,
+                expires: expires.toISOString(),
+                acknowledged: false
+            };
+            
+            activeAlarms.push(alarm);
+            saveActiveAlarms();
+            
+            // Mostrar status do alarme
+            showAlarmStatus(message);
+            
+            // Tocar som do alarme
+            if (notificationSettings.soundAlerts) {
+                playAlarmSound();
+            }
+            
+            // Falar lembrete
+            if (notificationSettings.voiceAlerts) {
+                let voiceMessage;
+                if (type === 'medication') {
+                    voiceMessage = `Alarme de medicamento! ${message}. ${data.notes || ''}`;
+                } else {
+                    voiceMessage = `Alarme de consulta! ${message}. ${data.notes || ''}`;
+                }
+                speakReminder(voiceMessage);
+            }
+            
+            // Notificação do navegador
+            if (notificationSettings.browserNotifications && Notification.permission === "granted") {
+                new Notification(`Farma Center Martins - ${type === 'medication' ? 'Medicamento' : 'Consulta'}`, {
+                    body: message,
+                    icon: "https://cdn-icons-png.flaticon.com/512/2917/2917995.png",
+                    tag: `alarm-${type}-${id}`
+                });
+            }
+            
+            // Atualizar interface para mostrar alarme ativo
+            updateAlarmUI(type, id, true);
+        }
+        
+        // Mostrar status do alarme
+        function showAlarmStatus(message) {
+            const alarmStatus = document.getElementById('alarm-status');
+            const alarmMessage = document.getElementById('alarm-message');
+            
+            alarmMessage.textContent = message;
+            alarmStatus.classList.add('active');
+            
+            // Repetir o som do alarme a cada 30 segundos até ser confirmado
+            if (alarmInterval) {
+                clearInterval(alarmInterval);
+            }
+            
+            alarmInterval = setInterval(() => {
+                if (notificationSettings.soundAlerts) {
+                    playAlarmSound();
+                }
+            }, 30000);
+        }
+        
+        // Ocultar status do alarme
+        function hideAlarmStatus() {
+            const alarmStatus = document.getElementById('alarm-status');
+            alarmStatus.classList.remove('active');
+            
+            if (alarmInterval) {
+                clearInterval(alarmInterval);
+                alarmInterval = null;
+            }
+        }
+        
+        // Soneca do alarme (adiar por 5 minutos)
+        function snoozeActiveAlarm() {
+            if (activeAlarms.length > 0) {
+                const alarm = activeAlarms[0];
+                
+                // Esconder status atual
+                hideAlarmStatus();
+                
+                // Remover da lista de alarmes ativos
+                activeAlarms.shift();
+                saveActiveAlarms();
+                
+                // Programar para mostrar novamente em 5 minutos
+                const snoozeTimeout = setTimeout(() => {
+                    activeAlarms.unshift(alarm);
+                    saveActiveAlarms();
+                    showAlarmStatus(alarm.message);
+                }, 5 * 60 * 1000); // 5 minutos
+                
+                snoozeTimeouts.push(snoozeTimeout);
+                
+                console.log("Alarme adiado por 5 minutos");
+            }
+        }
+        
+        // Confirmar/desativar alarme
+        function dismissActiveAlarm() {
+            if (activeAlarms.length > 0) {
+                const alarm = activeAlarms[0];
+                
+                // Remover da lista de alarmes ativos
+                activeAlarms.shift();
+                saveActiveAlarms();
+                
+                // Esconder status
+                hideAlarmStatus();
+                
+                // Atualizar interface
+                updateAlarmUI(alarm.type, alarm.id, false);
+                
+                console.log("Alarme confirmado/desativado");
+                
+                // Se houver mais alarmes, mostrar o próximo
+                if (activeAlarms.length > 0) {
+                    setTimeout(() => {
+                        showAlarmStatus(activeAlarms[0].message);
+                    }, 1000);
+                }
+            }
+        }
+        
+        // Verificar alarmes ativos
+        function checkActiveAlarms() {
+            // Remover alarmes expirados
+            const now = new Date();
+            activeAlarms = activeAlarms.filter(alarm => {
+                const alarmTime = new Date(alarm.expires);
+                return alarmTime > now;
+            });
+            
+            saveActiveAlarms();
+            
+            // Se não há alarmes ativos, esconder status
+            if (activeAlarms.length === 0) {
+                hideAlarmStatus();
+            }
+        }
+        
+        // Atualizar interface para mostrar alarme ativo
+        function updateAlarmUI(type, id, isActive) {
+            if (type === 'medication') {
+                const medElement = document.querySelector(`.reminder-item input[id="time-edit-${id}"]`)?.closest('.reminder-item');
+                if (medElement) {
+                    if (isActive) {
+                        medElement.classList.add('active-alarm');
+                    } else {
+                        medElement.classList.remove('active-alarm');
+                    }
+                }
+            } else if (type === 'appointment') {
+                const appElement = document.querySelector(`.reminder-item input[id="date-edit-${id}"]`)?.closest('.reminder-item');
+                if (appElement) {
+                    if (isActive) {
+                        appElement.classList.add('active-alarm');
+                    } else {
+                        appElement.classList.remove('active-alarm');
+                    }
+                }
+            }
+        }
+        
+        // Função para tocar alarme (modificada para ser mais persistente)
+        function playAlarmSound() {
+            const alarmSound = document.getElementById('alarm-sound');
+            
+            // Tentar reproduzir o som
+            const playPromise = alarmSound.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // Som reproduzido com sucesso
+                    console.log("Alarme sonoro reproduzido");
+                }).catch(error => {
+                    // Falha na reprodução, tentar novamente em 1 segundo
+                    console.log("Falha ao reproduzir alarme, tentando novamente:", error);
+                    setTimeout(() => {
+                        playAlarmSound();
+                    }, 1000);
+                });
+            }
+        }
+        
+        // Função para mostrar notificações
+        function showNotification(message, type = "success") {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification';
+            
+            // Cor baseada no tipo
+            if (type === "error") {
+                notification.style.background = "var(--danger)";
+            } else if (type === "reminder") {
+                notification.style.background = "var(--warning)";
+            } else if (type === "emergency") {
+                notification.style.background = "var(--danger)";
+                notification.classList.add('emergency');
+            } else {
+                notification.style.background = "var(--primary)";
+            }
+            
+            notification.style.display = 'block';
+            
+            // Ocultar após 5 segundos (10 para emergência)
+            const timeout = type === "emergency" ? 10000 : 5000;
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, timeout);
+        }
+        
+        // Função para falar lembretes
+        function speakReminder(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+        
+        // Funções auxiliares
+        function getFrequencyText(frequency) {
+            const frequencies = {
+                'daily': 'Todos os dias',
+                'weekly': 'Uma vez por semana',
+                'monthly': 'Uma vez por mês',
+                'custom': 'Personalizado'
+            };
+            return frequencies[frequency] || frequency;
+        }
+        
+        function saveToLocalStorage() {
+            localStorage.setItem('healthAssistantMedications', JSON.stringify(medications));
+            localStorage.setItem('healthAssistantAppointments', JSON.stringify(appointments));
+            localStorage.setItem('healthAssistantUser', JSON.stringify(user));
+        }
+        
+        // Carregar dados do localStorage
+        function loadFromLocalStorage() {
+            const savedMeds = localStorage.getItem('healthAssistantMedications');
+            const savedApps = localStorage.getItem('healthAssistantAppointments');
+            const savedUser = localStorage.getItem('healthAssistantUser');
+            
+            if (savedMeds) {
+                try {
+                    medications = JSON.parse(savedMeds);
+                    console.log("Medicamentos carregados:", medications.length);
+                } catch (e) {
+                    console.error("Erro ao carregar medicamentos:", e);
+                    medications = [];
+                }
+            }
+            
+            if (savedApps) {
+                try {
+                    appointments = JSON.parse(savedApps);
+                    console.log("Consultas carregadas:", appointments.length);
+                } catch (e) {
+                    console.error("Erro ao carregar consultas:", e);
+                    appointments = [];
+                }
+            }
+            
+            if (savedUser) {
+                try {
+                    user = JSON.parse(savedUser);
+                } catch (e) {
+                    console.error("Erro ao carregar usuário:", e);
+                }
+            }
+        }
+        
+        // Limpar timeouts de soneca ao sair da página
+        window.addEventListener('beforeunload', function() {
+            snoozeTimeouts.forEach(timeout => {
+                clearTimeout(timeout);
+            });
+            
+            if (alarmInterval) {
+                clearInterval(alarmInterval);
+            }
+        });
+
+        // Funções para datas e horários
+        function getTodayDate() {
+            const today = new Date();
+            return today.toISOString().split('T')[0];
+        }
+        
+        function getCurrentTime() {
+            const now = new Date();
+            return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        }
+        
+        function getCurrentTimePlusMinutes(minutes) {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() + minutes);
+            return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        }
+    </script>
+</body>
+</html>
